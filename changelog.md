@@ -19,3 +19,9 @@
 - Added `AuthView.java` for sign-in and sign-up screens.
 - Connected the GUI to the existing authentication system.
 - Added `style.css` for shared styling and `auth.css` for authentication screens.
+
+## 1.3
+
+- Changed `ChatThread.java` to add four getters.
+- Added `ChatView.java` and `chat.css` for screen after sign-in.
+- Modified `ChatGUI.java` to include `ChatView.java` and `chat.css`.
