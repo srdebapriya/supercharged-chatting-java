@@ -1,55 +1,101 @@
-public class Message implements Displayable {
-    private static int nextMessageId = 1;
+public class ChatThread {
+    private final String title;
+    private final User[] participants;
+    private int participantCount;
 
-    private final int messageId;
-    private final User sender;
-    private String body;
-    private boolean deleted;
+    private final Message[] messages;
+    private int messageCount;
 
-    public Message(User sender, String body) {
-        this.messageId = nextMessageId++;
-        this.sender = sender;
-        this.body = body == null ? "" : body.trim();
-        this.deleted = false;
+    private final StringBuffer transcript;
+
+    public ChatThread(String title, int maxUsers, int maxMessages) {
+        this.title = title.trim();
+        this.participants = new User[maxUsers];
+        this.messages = new Message[maxMessages];
+        this.participantCount = 0;
+        this.messageCount = 0;
+        this.transcript = new StringBuffer("=== " + this.title + " ===\n");
     }
 
-    public int getMessageId() {
-        return messageId;
+    public boolean addParticipant(User user) {
+        if (user == null || participantCount >= participants.length) {
+            return false;
+        }
+        for (int i = 0; i < participantCount; i++) {
+            if (participants[i].equals(user)) {
+                return false;
+            }
+        }
+        participants[participantCount++] = user;
+        return true;
     }
 
-    public User getSender() {
-        return sender;
+    public Message postMessage(User sender, String rawText) {
+        if (sender == null || rawText == null || rawText.trim().length() == 0) {
+            return null;
+        }
+        if (messageCount >= messages.length) {
+            return null;
+        }
+        Message m = new Message(sender, rawText);
+        messages[messageCount++] = m;
+        transcript.append(m.formatForDisplay()).append('\n');
+        return m;
     }
 
-    public String getBody() {
-        return body;
-    }
-
-    public boolean isDeleted() {
-        return deleted;
-    }
-
-    public boolean matchesKeyword(String keyword) {
-        if (deleted || keyword == null) return false;
-        return body.toLowerCase().indexOf(keyword.toLowerCase()) != -1;
-    }
-
-    public boolean deleteBy(User actor) {
-        boolean isOwner = actor.equals(this.sender);
-        boolean isMod = (actor instanceof Moderator) && ((Moderator) actor).canDeleteAny();
-        if (isOwner || isMod) {
-            this.deleted = true;
-            this.body = "[deleted]";
-            return true;
+    public boolean deleteMessage(int messageId, User actor) {
+        for (int i = 0; i < messageCount; i++) {
+            if (messages[i].getMessageId() == messageId) {
+                if (messages[i].deleteBy(actor)) {
+                    rebuildTranscript();
+                    return true;
+                }
+                return false;
+            }
         }
         return false;
     }
 
-    public String formatForDisplay() {
-        return "#" + messageId + " | " + sender.getUsername() + " [" + sender.getRoleLabel() + "]: " + body;
+    private void rebuildTranscript() {
+        transcript.delete(0, transcript.length());
+        transcript.append("=== ").append(title).append(" ===\n");
+        for (int i = 0; i < messageCount; i++) {
+            transcript.append(messages[i].formatForDisplay()).append('\n');
+        }
     }
 
-    public String toString() {
-        return formatForDisplay();
+    public String getTranscript() {
+        return transcript.toString();
+    }
+
+    public void printSearchResults(String keyword) {
+        boolean found = false;
+        for (int i = 0; i < messageCount; i++) {
+            if (messages[i].matchesKeyword(keyword)) {
+                Displayable d = messages[i];
+                System.out.println(d.formatForDisplay());
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No matches.");
+        }
+    }
+
+    public ThreadStats createStats() {
+        return new ThreadStats();
+    }
+
+    public class ThreadStats {
+        public void print() {
+            int deletedCount = 0;
+            for (int i = 0; i < messageCount; i++) {
+                if (messages[i].isDeleted()) deletedCount++;
+            }
+            System.out.println("Thread: " + title);
+            System.out.println("Participants: " + participantCount + "/" + participants.length);
+            System.out.println("Messages: " + messageCount + "/" + messages.length + " (deleted: " + deletedCount + ")");
+            System.out.println("Transcript buffer len/cap: " + transcript.length() + "/" + transcript.capacity());
+        }
     }
 }
