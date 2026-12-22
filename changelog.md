@@ -16,6 +16,6 @@
 
 ## 1.2
 
-- Added sign-in and sign-up screens.
+- Added `AuthView.java` for sign-in and sign-up screens.
 - Connected the GUI to the existing authentication system.
 - Added `style.css` for shared styling and `auth.css` for authentication screens.
