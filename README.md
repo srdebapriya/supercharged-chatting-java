@@ -17,3 +17,6 @@
 ```powershell
 .\mvnw.cmd javafx:run
 ```
+
+Note: `./mvnw clean javafx:run` deletes all previously compiled (*.class) files and recompiles all.
+        Not using clean only recompiles changed or newly added (*.java) files.
