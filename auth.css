@@ -1,0 +1,132 @@
+.auth-screen {
+    -fx-background-color:
+        linear-gradient(to bottom right,
+            #252629 0%, #101113 30%, #050506 65%, #09090a 100%),
+        radial-gradient(center 30% 0%, radius 85%,
+            rgba(255, 255, 255, 0.10) 0%, transparent 100%);
+    -fx-background-insets: 0, 0;
+    -fx-padding: 24px;
+}
+
+.auth-form {
+    -fx-alignment: center;
+}
+
+.auth-heading {
+    -fx-padding: 0 0 10px 0;
+}
+
+.auth-logo {
+    -fx-min-width: 48px;
+    -fx-pref-width: 48px;
+    -fx-max-width: 48px;
+    -fx-min-height: 48px;
+    -fx-pref-height: 48px;
+    -fx-max-height: 48px;
+    -fx-background-color: linear-gradient(to bottom, #2e2f32, #101112);
+    -fx-background-radius: 13px;
+    -fx-border-color: linear-gradient(to bottom, #68696c, #252628);
+    -fx-border-radius: 13px;
+}
+
+.logo-placeholder {
+    -fx-min-width: 22px;
+    -fx-max-width: 22px;
+    -fx-min-height: 22px;
+    -fx-max-height: 22px;
+    -fx-border-color: #919296;
+    -fx-border-style: dashed;
+    -fx-border-radius: 5px;
+}
+
+.auth-brand {
+    -fx-text-fill: #b6b7ba;
+    -fx-font-size: 16px;
+}
+
+.auth-title {
+    -fx-text-fill: #f1f1f2;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.auth-input, .password-box {
+    -fx-min-height: 48px;
+    -fx-background-color: rgba(9, 9, 11, 0.65);
+    -fx-background-insets: 0;
+    -fx-background-radius: 9px;
+    -fx-border-color: linear-gradient(to bottom, #68696c, #252628);
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+}
+
+.auth-input {
+    -fx-padding: 0 15px;
+}
+
+.auth-input:focused, .password-box:field-focused {
+    -fx-border-color: #a4a5aa;
+}
+
+.password-box {
+    -fx-padding: 0 5px 0 0;
+}
+
+.password-box .password-input {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0 0 0 15px;
+    -fx-min-height: 44px;
+}
+
+.password-toggle {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
+}
+
+.password-toggle:hover, .password-toggle:focused {
+    -fx-background-color: #292a2d;
+}
+
+.password-eye {
+    -fx-fill: transparent;
+    -fx-stroke: #919296;
+    -fx-stroke-width: 1.3px;
+    -fx-stroke-line-cap: round;
+}
+
+.password-toggle:hover .password-eye {
+    -fx-stroke: #e5e5e7;
+}
+
+.auth-navigation {
+    -fx-padding: 10px 0 0 0;
+}
+
+.auth-muted, .auth-feedback {
+    -fx-font-size: 12px;
+    -fx-text-fill: #919296;
+}
+
+.auth-link {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e5e5e7;
+    -fx-background-color: transparent;
+    -fx-padding: 3px 0;
+}
+
+.auth-link:hover, .auth-link:focused {
+    -fx-text-fill: #ffffff;
+    -fx-underline: true;
+}
+
+.auth-error {
+    -fx-text-fill: #f0a0a5;
+}
+
+.auth-notice {
+    -fx-text-fill: #c4d7c8;
+}

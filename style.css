@@ -1,0 +1,51 @@
+.root {
+    -fx-font-family: "Geist";
+    -fx-font-size: 14px;
+    -fx-background-color: #101113;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.label {
+    -fx-text-fill: #f1f1f2;
+}
+
+.button {
+    -fx-cursor: hand;
+}
+
+.text-input {
+    -fx-text-fill: #f1f1f2;
+    -fx-prompt-text-fill: #919296;
+    -fx-highlight-fill: #525359;
+    -fx-highlight-text-fill: #ffffff;
+}
+
+.primary-button {
+    -fx-min-height: 47px;
+    -fx-background-color: linear-gradient(to bottom,
+        #303135 0%, #1e1f21 48%, #151517 52%, #101112 100%);
+    -fx-background-insets: 0;
+    -fx-background-radius: 9px;
+    -fx-border-color: linear-gradient(to bottom, #68696c, #252628);
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #f1f1f2;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 16px;
+}
+
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to bottom,
+        #3c3d41 0%, #28292c 48%, #1b1c1e 52%, #151618 100%);
+    -fx-border-color: #737478;
+}
+
+.primary-button:focused {
+    -fx-border-color: #a4a5aa;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #111214;
+    -fx-border-color: #4a4b50;
+}

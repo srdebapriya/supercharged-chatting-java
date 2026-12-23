@@ -64,6 +64,22 @@ public class ChatThread {
         }
     }
 
+    public String getTitle() {
+        return title;
+    }
+
+    public int getParticipantCount() {
+        return participantCount;
+    }
+
+    public int getMessageCapacity() {
+        return messages.length;
+    }
+
+    public Message[] getMessages() {
+        return java.util.Arrays.copyOf(messages, messageCount);
+    }
+
     public String getTranscript() {
         return transcript.toString();
     }
