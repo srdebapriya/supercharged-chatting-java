@@ -1,3 +1,5 @@
+package model;
+
 public class ChatThread {
     private final String title;
     private final User[] participants;

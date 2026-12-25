@@ -1,3 +1,5 @@
+package model;
+
 public class Message implements Displayable {
     private static int nextMessageId = 1;
 
