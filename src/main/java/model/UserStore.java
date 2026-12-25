@@ -1,3 +1,5 @@
+package model;
+
 public class UserStore {
     private final User[] users;
     private int count;

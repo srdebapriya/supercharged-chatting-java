@@ -1,3 +1,10 @@
+package gui;
+
+import model.ChatThread;
+import model.Message;
+import model.Moderator;
+import model.User;
+
 import java.util.Locale;
 
 import javafx.application.Platform;
