@@ -1,3 +1,11 @@
+package gui;
+
+import model.ChatThread;
+import model.Moderator;
+import model.RegularUser;
+import model.User;
+import model.UserStore;
+
 import java.util.Objects;
 
 import javafx.application.Application;

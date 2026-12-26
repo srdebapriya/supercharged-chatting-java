@@ -1,3 +1,8 @@
+package gui;
+
+import model.User;
+import model.UserStore;
+
 import java.util.function.Consumer;
 
 import javafx.css.PseudoClass;

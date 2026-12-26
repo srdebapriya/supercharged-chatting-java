@@ -1,3 +1,5 @@
+package model;
+
 public abstract class User implements Authenticatable, Displayable {
     private static int nextId = 1;
 

@@ -25,3 +25,9 @@
 - Changed `ChatThread.java` to add four getters.
 - Added `ChatView.java` and `chat.css` for screen after sign-in.
 - Modified `ChatGUI.java` to include `ChatView.java` and `chat.css`.
+
+## 1.4
+
+- Moved sources to the standard Maven layout: `src/main/java` and `src/main/resources`.
+- Split classes into `model`, `gui` and `console` packages.
+- Simplified `pom.xml`; main class is now `gui.ChatGUI`.

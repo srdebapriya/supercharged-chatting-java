@@ -1,3 +1,12 @@
+package console;
+
+import model.ChatThread;
+import model.Message;
+import model.Moderator;
+import model.RegularUser;
+import model.User;
+import model.UserStore;
+
 import java.util.Scanner;
 
 public class ChatApp {
